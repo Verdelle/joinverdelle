@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdelle — Green Pathways for Youth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=Readex+Pro:wght@500;700&family=Space+Grotesk:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --forest: #0E2F1B;
+      --green: #1AB259;
+      --mint: #D9EDE0;
+      --red: #C41E3A;
+      --red-soft: #FDF0F2;
+      --white: #FFFFFF;
+      --off: #F8FAF8;
+      --line: #DCE3DE;
+      --muted: #495C50;
+      --max: 1220px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--forest);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body { font-family: 'Tajawal', sans-serif; line-height: 1.85; }
+
+    h1, h2, h3, h4, .eyebrow, .nav-link, .cta-bar, .brand, .bar-btn, .engine-cta, .move-btn {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4,
+    html[dir="rtl"] .eyebrow, html[dir="rtl"] .nav-link, html[dir="rtl"] .cta-bar,
+    html[dir="rtl"] .brand, html[dir="rtl"] .bar-btn, html[dir="rtl"] .engine-cta, html[dir="rtl"] .move-btn {
+      font-family: 'Readex Pro', sans-serif;
+    }
+
+    .serif-word {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: 1.12em;
+    }
+    html[dir="rtl"] .serif-word { font-family: 'Readex Pro', sans-serif; color: var(--green); }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+    /* TOP BAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 28px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-link:hover { color: var(--green); }
+
+    .nav-right { display: flex; align-items: stretch; }
+
+    .nav-apply {
+      background: var(--mint);
+      color: var(--forest);
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-inline-start: 1px solid var(--line);
+      transition: background 0.2s;
+    }
+    .nav-apply:hover { background: var(--green); color: var(--white); }
+
+    .lang-btn {
+      background: var(--white);
+      color: var(--forest);
+      border: none;
+      border-inline-start: 1px solid var(--line);
+      padding: 0 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lang-btn:hover { background: var(--off); }
+
+    .mobile-btn {
+      display: none;
+      background: none;
+      border: none;
+      border-inline-start: 1px solid var(--line);
+      padding: 0 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--forest);
+    }
+
+    /* EYEBROW & HEADINGS */
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--forest);
+      color: var(--white);
+      padding: 92px 0 74px;
+      position: relative;
+      background-image: radial-gradient(circle at 82% 24%, rgba(26, 178, 89, 0.26), transparent 46%);
+    }
+
+    .hero .eyebrow { color: var(--mint); margin-bottom: 22px; }
+
+    .hero h1 {
+      font-size: clamp(2.45rem, 5.2vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      max-width: 840px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 590px;
+    }
+
+    /* HERO BOTTOM SPLIT BAR */
+    .split-bar {
+      display: grid;
+      grid-template-columns: 1fr 290px 290px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .bar-spacer { background: var(--white); }
+
+    .bar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-inline-start: 1px solid var(--line);
+      transition: background 0.2s;
+    }
+
+    .bar-white { background: var(--white); color: var(--forest); }
+    .bar-white:hover { background: var(--red-soft); color: var(--red); }
+
+    .bar-forest { background: var(--forest); color: var(--white); }
+    .bar-forest:hover { background: #154528; }
+
+    /* SECTIONS */
+    section { padding: 80px 0; }
+
+    .sec-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .sec-title {
+      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    /* 01 — TWO ENGINES */
+    .engines-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+    }
+
+    .engine-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .engine-card + .engine-card { border-inline-start: 1px solid var(--line); }
+
+    .engine-body { padding: 44px 40px 52px; }
+    .engine-mint { background: var(--mint); }
+    .engine-red-soft { background: var(--red-soft); }
+
+    .engine-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .engine-body h3 {
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .engine-body p { font-size: 0.97rem; color: var(--muted); max-width: 440px; }
+
+    .engine-foot {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .engine-note {
+      padding: 20px 24px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+    }
+
+    .engine-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: opacity 0.2s;
+    }
+    .engine-cta:hover { opacity: 0.92; }
+
+    .cta-forest { background: var(--forest); }
+    .cta-red { background: var(--red); }
+
+    .arrow-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--white);
+      color: var(--forest);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    /* 02 — WHY WE STARTED */
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .highlight-red { color: var(--red); }
+
+    .split-left p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 22px;
+      max-width: 460px;
+    }
+
+    .youth-list { border-top: 1px solid var(--line); }
+
+    .youth-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .nb-green { background: var(--mint); color: var(--forest); }
+    .nb-red { background: var(--red-soft); color: var(--red); }
+    .nb-forest { background: var(--forest); color: var(--white); }
+
+    .youth-row h4 {
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .youth-row p { font-size: 0.94rem; color: var(--muted); }
+
+    /* 03 — WHAT WE NEED RIGHT NOW */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--line);
+    }
+
+    .role-col {
+      padding: 26px 22px 30px;
+      border-top: 5px solid var(--green);
+      background: var(--white);
+    }
+    .role-col + .role-col { border-inline-start: 1px solid var(--line); }
+    .role-col.red-top { border-top-color: var(--red); }
+    .role-col.forest-top { border-top-color: var(--forest); }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--off);
+      padding: 4px 8px;
+      margin-bottom: 16px;
+    }
+    .role-col.red-top .role-tag { background: var(--red-soft); color: var(--red); }
+
+    .role-col h4 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .role-col p { font-size: 0.88rem; color: var(--muted); }
+
+    /* 04 — YOUR MOVE */
+    .your-move {
+      background: var(--forest);
+      color: var(--white);
+      padding-top: 76px;
+    }
+
+    .your-move .eyebrow { color: var(--mint); }
+
+    .your-move h2 {
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      line-height: 1.06;
+      text-transform: uppercase;
+      max-width: 640px;
+      margin-bottom: 52px;
+    }
+    .your-move .accent-green { color: var(--green); }
+
+    .move-bar {
+      display: grid;
+      grid-template-columns: 270px 270px 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .move-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .move-green { background: var(--green); color: var(--forest); }
+    .move-green:hover { background: var(--mint); }
+    .move-red { background: var(--red); color: var(--white); }
+    .move-red:hover { background: #A51730; }
+
+    /* FOOTER */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 56px 0 32px;
+    }
+
+    .foot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .foot-email {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+      font-weight: 500;
+    }
+    .foot-email:hover { color: var(--red); }
+
+    .foot-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .foot-socials { display: flex; gap: 22px; }
+    .foot-socials a:hover { color: var(--forest); }
+
+    /* MODAL */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 47, 27, 0.7);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--white);
+      max-width: 440px;
+      width: 100%;
+      padding: 32px;
+      border: 1px solid var(--forest);
+      border-top: 5px solid var(--red);
+    }
+    .modal-card h3 { text-transform: uppercase; margin-bottom: 10px; }
+    .modal-card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 22px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .split-bar { grid-template-columns: 1fr 1fr; }
+      .bar-spacer { display: none; }
+      .engines-grid, .split-section { grid-template-columns: 1fr; }
+      .engine-card + .engine-card { border-inline-start: none; border-top: 1px solid var(--line); }
+      .roles-grid { grid-template-columns: 1fr 1fr; }
+      .role-col + .role-col { border-inline-start: none; border-top: 1px solid var(--line); }
+      .move-bar { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 68px; left: 0; right: 0;
+        background: var(--white);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-menu.open { display: flex; }
+      .nav-apply { display: none; }
+      .mobile-btn { display: flex; align-items: center; }
+      .split-bar, .roles-grid, .move-bar, .engine-foot { grid-template-columns: 1fr; }
+      .engine-body { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="50" fill="#0E2F1B"/>
+          <path d="M28 30 L45 68" stroke="#1AB259" stroke-width="14" stroke-linecap="round"/>
+          <path d="M72 30 L46 72" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+        </svg>
+        <span>VERDELLE</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#what-we-do" class="nav-link" data-i18n="n1">What We Do</a>
+        <a href="#why" class="nav-link" data-i18n="n2">Why Verdelle</a>
+        <a href="#team" class="nav-link" data-i18n="n3">Join the Team</a>
+        <a href="#move" class="nav-link" data-i18n="n4">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#move" class="nav-apply" data-i18n="n_cta">Join Us <span>→</span></a>
+        <button class="lang-btn" id="langBtn">عربي</button>
+        <button class="mobile-btn" id="mobileBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="h_eye">VERDELLE · GREEN PATHWAYS FOR YOUTH · EST. 2026</p>
+        <h1 data-i18n="h_title">
+          THERE'S A WHOLE <span class="serif-word">GREEN</span><br>
+          WORLD WAITING FOR YOU.
+        </h1>
+        <p data-i18n="h_sub">
+          Hey, welcome to Verdelle! Most of us grew up thinking helping the planet just means cleanups or Instagram posts. Those are great—honestly—but there are real green jobs, startups, and career paths out there for whatever you're studying.
+        </p>
+      </div>
+    </div>
+
+    <div class="split-bar">
+      <div class="bar-spacer"></div>
+      <a href="#move" class="bar-btn bar-white" data-i18n="hb1"><span>Partner With Us</span><span>→</span></a>
+      <a href="#team" class="bar-btn bar-forest" data-i18n="hb2"><span>Volunteer With Us</span><span>→</span></a>
+    </div>
+
+    <!-- 01 · WHAT WE DO -->
+    <section id="what-we-do">
+      <div class="wrap">
+        <div class="sec-top">
+          <div>
+            <p class="eyebrow" data-i18n="s1_eye">01 — Starting Together</p>
+            <h2 class="sec-title" data-i18n="s1_title">What We're Building</h2>
+          </div>
+        </div>
+
+        <div class="engines-grid">
+          <div class="engine-card">
+            <div class="engine-body engine-mint">
+              <div class="engine-meta">
+                <span data-i18n="c1_l">01 — For Students & Youth</span>
+                <span>#SDG13 · #SDG8 · #SDG5</span>
+              </div>
+              <h3 data-i18n="c1_t">Guides, Jobs &<br>Green Startups.</h3>
+              <p data-i18n="c1_d">
+                We talk to real people working in green jobs and green startups—what they studied, how they started, and how your own major fits right in.
+              </p>
+            </div>
+            <div class="engine-foot">
+              <div class="engine-note" data-i18n="c1_n">Externships, summits & guides</div>
+              <a href="#" id="volBtn1" class="engine-cta cta-forest" target="_blank" rel="noopener">
+                <span data-i18n="c1_b">Volunteer With Us</span>
+                <span class="arrow-box">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="engine-card">
+            <div class="engine-body engine-red-soft">
+              <div class="engine-meta">
+                <span data-i18n="c2_l">02 — For Partners</span>
+                <span data-i18n="c2_r">Work With Youth</span>
+              </div>
+              <h3 data-i18n="c2_t">Workshops, Interviews<br>& Programs.</h3>
+              <p data-i18n="c2_d">
+                We team up with climate incubators, youth programs, green professionals, and sponsors to open real opportunities for students and young women.
+              </p>
+            </div>
+            <div class="engine-foot">
+              <div class="engine-note" data-i18n="c2_n">Co-host or support youth</div>
+              <a href="#" id="parBtn1" class="engine-cta cta-red" target="_blank" rel="noopener">
+                <span data-i18n="c2_b">Partner With Us</span>
+                <span class="arrow-box">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · WHY VERDELLE -->
+    <section id="why" style="padding-top: 20px;">
+      <div class="wrap split-section">
+        <div class="split-left">
+          <p class="eyebrow" data-i18n="s2_eye">02 — Why We Started</p>
+          <h2 class="sec-title" data-i18n="s2_title">
+            More Than<br>
+            <span class="highlight-red">Cleanups.</span>
+          </h2>
+          <p data-i18n="s2_p">
+            When most of us hear "sustainability", we picture beach cleanups or awareness posts. We love those—they matter. But there is a whole world of green jobs and startups out there, and we want youth (especially young women!) to actually see how to step into it.
+          </p>
+        </div>
+
+        <div class="youth-list">
+          <div class="youth-row">
+            <span class="num-badge nb-green">01</span>
+            <div>
+              <h4 data-i18n="w1_t">Any Major Belongs Here</h4>
+              <p data-i18n="w1_d">Whether you study engineering, business, design, or humanities, there is a green path connected to what you already love.</p>
+            </div>
+          </div>
+
+          <div class="youth-row">
+            <span class="num-badge nb-red">02</span>
+            <div>
+              <h4 data-i18n="w2_t">Walk Away With a Real Guide</h4>
+              <p data-i18n="w2_d">We don't want talks where you just log off after an hour. We want you to leave every session with a practical guide you can actually use.</p>
+            </div>
+          </div>
+
+          <div class="youth-row">
+            <span class="num-badge nb-forest">03</span>
+            <div>
+              <h4 data-i18n="w3_t">Come As You Are</h4>
+              <p data-i18n="w3_d">We're right at the start of Verdelle. If you believe in the idea, you don't need prior green experience to help build it with us.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · VOLUNTEER TEAM -->
+    <section id="team" style="padding-top: 20px;">
+      <div class="wrap">
+        <div class="sec-top">
+          <div>
+            <p class="eyebrow" data-i18n="s3_eye">03 — Volunteer With Us</p>
+            <h2 class="sec-title" data-i18n="s3_title">How You Can Help</h2>
+          </div>
+        </div>
+
+        <div class="roles-grid">
+          <div class="role-col">
+            <span class="role-tag" data-i18n="rt_remote">Online · Egypt & Arab Region</span>
+            <h4 data-i18n="r1_t">Research & Grants</h4>
+            <p data-i18n="r1_d">Look into funding & embassies, gather green-job numbers, and run youth surveys.</p>
+          </div>
+
+          <div class="role-col red-top">
+            <span class="role-tag" data-i18n="rt_remote">Online · Egypt & Arab Region</span>
+            <h4 data-i18n="r2_t">Outreach & Relations</h4>
+            <p data-i18n="r2_d">Connect with green pros for interviews, follow youth initiatives, and spot events.</p>
+          </div>
+
+          <div class="role-col forest-top">
+            <span class="role-tag" data-i18n="rt_port">Portfolio Required</span>
+            <h4 data-i18n="r3_t">Design & Video</h4>
+            <p data-i18n="r3_d">Keep our posts and guides fresh and consistent. Simple video editing is a plus.</p>
+          </div>
+
+          <div class="role-col">
+            <span class="role-tag" data-i18n="rt_cairo">Greater Cairo Preferred</span>
+            <h4 data-i18n="r4_t">Logistics</h4>
+            <p data-i18n="r4_d">Help with printing, event supplies at good prices, and scouting spaces when we meet.</p>
+          </div>
+
+          <div class="role-col red-top">
+            <span class="role-tag" data-i18n="rt_women">Young Women Encouraged</span>
+            <h4 data-i18n="r5_t">Web Developer</h4>
+            <p data-i18n="r5_d">Low-maintenance role keeping this website updated and engaging as we grow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · JOIN OR PARTNER -->
+    <div id="move" class="your-move">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="m_eye">04 — Come Build With Us</p>
+        <h2 data-i18n="m_title">
+          Be part of<br>
+          <span class="accent-green">Verdelle.</span>
+        </h2>
+      </div>
+
+      <div class="move-bar">
+        <a href="#" id="volBtn2" class="move-btn move-green" target="_blank" rel="noopener" data-i18n="mb1">
+          <span>Volunteer With Us</span><span>↗</span>
+        </a>
+        <a href="#" id="parBtn2" class="move-btn move-red" target="_blank" rel="noopener" data-i18n="mb2">
+          <span>Partner With Us</span><span>↗</span>
+        </a>
+        <div></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <a href="#top" class="brand" style="padding:0;">
+          <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="50" fill="#0E2F1B"/>
+            <path d="M28 30 L45 68" stroke="#1AB259" stroke-width="14" stroke-linecap="round"/>
+            <path d="M72 30 L46 72" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+          </svg>
+          <span>VERDELLE</span>
+        </a>
+
+        <a href="mailto:studyinghanna@gmail.com" class="foot-email">studyinghanna@gmail.com</a>
+      </div>
+
+      <div class="foot-bottom">
+        <span data-i18n="f_c">© 2026 Verdelle — Green Pathways for Youth</span>
+        <div class="foot-socials">
+          <a href="https://instagram.com/joinverdelle" target="_blank" rel="noopener">Instagram (@joinverdelle)</a>
+          <a href="https://www.linkedin.com/company/verdelleog" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://linktr.ee/Verdelle.org" target="_blank" rel="noopener">Linktree</a>
+        </div>
+        <span>#SDG13 · #SDG8 · #SDG5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SIMPLE FALLBACK MODAL UNTIL TALLY / GOOGLE FORM LINKS ARE ADDED -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-card">
+      <h3 data-i18n="md_t">Form Opening Soon!</h3>
+      <p data-i18n="md_d">
+        We're setting up our online form right now. In the meantime, send a quick email to <strong>studyinghanna@gmail.com</strong> and Hana will get right back to you!
+      </p>
+      <div style="display:flex; gap:10px;">
+        <a href="mailto:studyinghanna@gmail.com?subject=Verdelle" class="bar-btn bar-forest" style="padding:12px 20px; border:none;" data-i18n="md_e">Email Hana →</a>
+        <button id="closeModal" class="bar-btn bar-white" style="padding:12px 20px; border:1px solid var(--line); cursor:pointer;" data-i18n="md_c">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // PASTE YOUR TALLY OR GOOGLE FORM LINKS HERE WHEN READY:
+    const VOLUNTEER_FORM_URL = "";
+    const PARTNER_FORM_URL = "";
+
+    const modal = document.getElementById("modalBg");
+    const closeBtn = document.getElementById("closeModal");
+
+    function wireForm(id, url) {
+      const el = document.getElementById(id);
+      if (url && url.trim() !== "") {
+        el.href = url;
+      } else {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          modal.classList.add("open");
+        });
+      }
+    }
+
+    wireForm("volBtn1", VOLUNTEER_FORM_URL);
+    wireForm("volBtn2", VOLUNTEER_FORM_URL);
+    wireForm("parBtn1", PARTNER_FORM_URL);
+    wireForm("parBtn2", PARTNER_FORM_URL);
+
+    closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // MOBILE MENU
+    const mobileBtn = document.getElementById("mobileBtn");
+    const navMenu = document.getElementById("navMenu");
+    mobileBtn.addEventListener("click", () => navMenu.classList.toggle("open"));
+    navLinksClose();
+
+    function navLinksClose() {
+      navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navMenu.classList.remove("open")));
+    }
+
+    // EN / AR TOGGLE
+    const dict = {
+      en: {
+        n1: "What We Do", n2: "Why Verdelle", n3: "Join the Team", n4: "Contact", n_cta: "Join Us <span>→</span>",
+        h_eye: "VERDELLE · GREEN PATHWAYS FOR YOUTH · EST. 2026",
+        h_title: 'THERE\'S A WHOLE <span class="serif-word">GREEN</span><br>WORLD WAITING FOR YOU.',
+        h_sub: "Hey, welcome to Verdelle! Most of us grew up thinking helping the planet just means cleanups or Instagram posts. Those are great—honestly—but there are real green jobs, startups, and career paths out there for whatever you're studying.",
+        hb1: "<span>Partner With Us</span><span>→</span>", hb2: "<span>Volunteer With Us</span><span>→</span>",
+        s1_eye: "01 — Starting Together", s1_title: "What We're Building",
+        c1_l: "01 — For Students & Youth",
+        c1_t: "Guides, Jobs &<br>Green Startups.",
+        c1_d: "We talk to real people working in green jobs and green startups—what they studied, how they started, and how your own major fits right in.",
+        c1_n: "Externships, summits & guides", c1_b: "Volunteer With Us",
+        c2_l: "02 — For Partners", c2_r: "Work With Youth",
+        c2_t: "Workshops, Interviews<br>& Programs.",
+        c2_d: "We team up with climate incubators, youth programs, green professionals, and sponsors to open real opportunities for students and young women.",
+        c2_n: "Co-host or support youth", c2_b: "Partner With Us",
+        s2_eye: "02 — Why We Started", s2_title: 'More Than<br><span class="highlight-red">Cleanups.</span>',
+        s2_p: "When most of us hear \"sustainability\", we picture beach cleanups or awareness posts. We love those—they matter. But there is a whole world of green jobs and startups out there, and we want youth (especially young women!) to actually see how to step into it.",
+        w1_t: "Any Major Belongs Here", w1_d: "Whether you study engineering, business, design, or humanities, there is a green path connected to what you already love.",
+        w2_t: "Walk Away With a Real Guide", w2_d: "We don't want talks where you just log off after an hour. We want you to leave every session with a practical guide you can actually use.",
+        w3_t: "Come As You Are", w3_d: "We're right at the start of Verdelle. If you believe in the idea, you don't need prior green experience to help build it with us.",
+        s3_eye: "03 — Volunteer With Us", s3_title: "How You Can Help",
+        rt_remote: "Online · Egypt & Arab Region", rt_port: "Portfolio Required", rt_cairo: "Greater Cairo Preferred", rt_women: "Young Women Encouraged",
+        r1_t: "Research & Grants", r1_d: "Look into funding & embassies, gather green-job numbers, and run youth surveys.",
+        r2_t: "Outreach & Relations", r2_d: "Connect with green pros for interviews, follow youth initiatives, and spot events.",
+        r3_t: "Design & Video", r3_d: "Keep our posts and guides fresh and consistent. Simple video editing is a plus.",
+        r4_t: "Logistics", r4_d: "Help with printing, event supplies at good prices, and scouting spaces when we meet.",
+        r5_t: "Web Developer", r5_d: "Low-maintenance role keeping this website updated and engaging as we grow.",
+        m_eye: "04 — Come Build With Us", m_title: 'Be part of<br><span class="accent-green">Verdelle.</span>',
+        mb1: "<span>Volunteer With Us</span><span>↗</span>", mb2: "<span>Partner With Us</span><span>↗</span>",
+        f_c: "© 2026 Verdelle — Green Pathways for Youth",
+        md_t: "Form Opening Soon!", md_d: "We're setting up our online form right now. In the meantime, send a quick email to <strong>studyinghanna@gmail.com</strong> and Hana will get right back to you!", md_e: "Email Hana →", md_c: "Close"
+      },
+      ar: {
+        n1: "ماذا نقدم", n2: "لماذا Verdelle", n3: "تطوع معنا", n4: "تواصل معنا", n_cta: "انضم لنا <span>←</span>",
+        h_eye: "VERDELLE · مسارات خضراء للشباب · 2026",
+        h_title: 'في عالم <span class="serif-word">أخضر</span><br>كبير مستنيك.',
+        h_sub: "أهلاً بيك في Verdelle! أغلبنا كبر وهو فاكر إن مساعدة الكوكب معناها بس حملات تنظيف أو بوستات توعية. الحاجات دي حلوة ومهمة، بس في وظائف خضراء حقيقية، ومشاريع ناشئة، ومسارات مهنية لأي مجال بتدرسه.",
+        hb1: "<span>شاركنا كشريك</span><span>←</span>", hb2: "<span>تطوع معنا</span><span>←</span>",
+        s1_eye: "01 — نبدأ معاً", s1_title: "ماذا نبني الآن",
+        c1_l: "01 — للشباب والطلبة",
+        c1_t: "أدلة، وظائف<br>ومشاريع خضراء.",
+        c1_d: "بنتكلم مع ناس شغالة فعلاً في وظائف ومشاريع خضراء—درسوا إيه، بدأوا إزاي، وإزاي تخصصك الجامعي يلاقي مكانه هنا.",
+        c1_n: "تدريبات، قمم وأدلة عملية", c1_b: "تطوع معنا",
+        c2_l: "02 — للشركاء", c2_r: "تعاون مع الشباب",
+        c2_t: "ورش عمل، لقاءات<br>وبرامج مشتركة.",
+        c2_d: "بنتعاون مع حاضنات المناخ، برامج الشباب، المتخصصين، والرعاة عشان نفتح فرص حقيقية للطلبة والشابات.",
+        c2_n: "شارك في دعم الشباب", c2_b: "كن شريكاً معنا",
+        s2_eye: "02 — لماذا بدأنا", s2_title: 'أكبر من<br><span class="highlight-red">التنظيف.</span>',
+        s2_p: "لما أغلبنا بيسمع كلمة استدامة، بيجي في باله حملات تنظيف أو بوستات توعية. الحاجات دي مهم جداً وجودها، بس في عالم كبير من الوظائف والمشاريع الخضراء—وعايزين الشباب (وخصوصاً البنات!) يشوفوا إزاي يدخلوه.",
+        w1_t: "كل تخصص له مكان", w1_d: "سواء بتدرس هندسة، تجارة، تصميم، أو آداب—في مسار أخضر قريب من اللي بتحبه وبتدرسه.",
+        w2_t: "اخرج بدليل يفيدك فعلاً", w2_d: "مش عايزين محاضرات تحضرها وتنساها. هدفنا إنك تخرج من كل لقاء بدليل عملي تقدر تستخدمه.",
+        w3_t: "تعال زي ما إنت", w3_d: "إحنا لسه في بداية Verdelle. لو الفكرة عجباك، مش لازم خبرة بيئية سابقة عشان تبنيها معانا.",
+        s3_eye: "03 — تطوع معنا", s3_title: "إزاي تقدر تساعد",
+        rt_remote: "أونلاين · مصر والدول العربية", rt_port: "يشترط سابقة أعمال", rt_cairo: "يفضل القاهرة الكبرى", rt_women: "تشجيع خاص للشابات",
+        r1_t: "الأبحاث والمنح", r1_d: "البحث عن جهات تمويل وسفارات، جمع أرقام الوظائف الخضراء، وعمل استبيانات للشباب.",
+        r2_t: "العلاقات والتواصل", r2_d: "التواصل مع متخصصين للمقابلات، متابعة المبادرات الشبابية، واكتشاف فعاليات.",
+        r3_t: "التصميم والفيديو", r3_d: "الحفاظ على شكل حيوي ومرتب للبوستات والأدلة. المونتاج البسيط ميزة حلوة.",
+        r4_t: "اللوجستيات", r4_d: "مساعدة في المطبوعات، مستلزمات الفعاليات بأسعار كويسة، وأماكن اللقاءات.",
+        r5_t: "تطوير الموقع", r5_d: "دور خفيف وبسيط للحفاظ على الموقع محدث وجذاب مع نمو المبادرة.",
+        m_eye: "04 — تعال نبني معاً", m_title: 'كن جزءاً من<br><span class="accent-green">Verdelle.</span>',
+        mb1: "<span>تطوع معنا</span><span>↗</span>", mb2: "<span>كن شريكاً معنا</span><span>↗</span>",
+        f_c: "© 2026 Verdelle — مسارات خضراء للشباب",
+        md_t: "الاستمارة قريباً!", md_d: "بنظبط استمارة التقديم حالياً. في الوقت ده ابعت إيميل سريع على <strong>studyinghanna@gmail.com</strong> وهنا هترد عليك على طول!", md_e: "راسل هنا ←", md_c: "إغلاق"
+      }
+    };
+
+    let lang = "en";
+    const langBtn = document.getElementById("langBtn");
+    langBtn.addEventListener("click", () => {
+      lang = lang === "en" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      langBtn.textContent = lang === "ar" ? "EN" : "عربي";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[lang][k]) el.innerHTML = dict[lang][k];
+      });
+    });
+  </script>
+</body>
+</html>
